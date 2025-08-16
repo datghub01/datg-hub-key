@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đạt G Hub - Get Key</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #1abc9c;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a085;
+    }
+    #keyBox {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #f1c40f;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🔑 Get Key - Đạt G Hub</h1>
+    <p>Nhấn nút bên dưới để lấy key (bạn phải vượt link4m trước)</p>
+    <button onclick="goLink()">Bắt đầu lấy Key</button>
+    <div id="keyBox"></div>
+  </div>
+
+  <script>
+    function goLink() {
+      // Đổi thành link4m thật của bạn
+      let redirectURL = "https://link4m.com/st?api=XXXX&id=YOUR_LINK_ID&url=" 
+                      + encodeURIComponent(window.location.href + "?verified=true");
+      window.location.href = redirectURL;
+    }
+
+    function generateKey() {
+      let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let key = "";
+      for (let i = 0; i < 16; i++) {
+        key += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return key;
+    }
+
+    // Khi web load
+    window.onload = function() {
+      let params = new URLSearchParams(window.location.search);
+      let savedKey = localStorage.getItem("key");
+      let expire = localStorage.getItem("expire");
+
+      // Nếu còn key cũ trong hạn thì hiển thị
+      if (savedKey && expire && Date.now() < expire) {
+        document.getElementById("keyBox").innerText = "Key của bạn: " + savedKey;
+        return;
+      }
+
+      // Nếu vừa vượt link thành công
+      if (params.get("verified") === "true") {
+        let key = generateKey();
+        let expire = Date.now() + (24 * 60 * 60 * 1000); // 24h
+
+        localStorage.setItem("key", key);
+        localStorage.setItem("expire", expire);
+
+        document.getElementById("keyBox").innerText = "Key của bạn: " + key;
+      }
+    }
+  </script>
+</body>
+</html>
